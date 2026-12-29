@@ -1,5 +1,5 @@
 /* Офлайн-режим. Версия меняется при каждой сборке — тогда телефон сам скачает обновление. */
-const CACHE='chess-bit-2c700ac88f';
+const CACHE='chess-bit-2c17ec563f';
 const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask-512.png'];
 const FONT='https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
