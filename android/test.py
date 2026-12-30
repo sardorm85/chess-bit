@@ -86,12 +86,19 @@ def step(t):
 
 
 adb('logcat', '-c')
+adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')  # окошко Android «во весь экран»
+adb('shell', 'cmd', 'uimode', 'night', 'no')
 adb('shell', 'am', 'start', '-W', '-n', f'{PKG}/.MainActivity')
 a = App()
 until(lambda: a.js('!!(window.__chess&&BitNative&&document.fonts)'), 'программа загрузилась')
 print('WebView:', a.js('navigator.userAgent'), '| версия', a.js('BitNative.ver()'), '| адреса', a.js('BitNative.ips()'))
 assert a.js("document.fonts.load('16px Rubik','Привет').then(f=>f.length)") > 0, 'шрифт'
 step('запуск, шрифт внутри приложения')
+dark = "matchMedia('(prefers-color-scheme:dark)').matches"
+assert a.js(dark) is False, 'светлая тема'
+adb('shell', 'cmd', 'uimode', 'night', 'yes'); until(lambda: a.js(dark), 'тёмная тема')
+adb('shell', 'cmd', 'uimode', 'night', 'no'); until(lambda: not a.js(dark), 'снова светлая')
+step('тема как на телефоне')
 time.sleep(1); shot('1-home')
 a.js("location.hash='net';document.getElementById('aN').value='Али';document.getElementById('aC').value='w';document.getElementById('aM').value='5';1")
 time.sleep(1); shot('2-arena')

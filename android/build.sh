@@ -9,7 +9,7 @@ BT=$(ls -d "$ANDROID_HOME"/build-tools/3[5-9]* | grep -v rc | sort -V | tail -1)
 JAR="$ANDROID_HOME/platforms/android-35/android.jar"
 [ -f "$JAR" ] || JAR=$(ls "$ANDROID_HOME"/platforms/android-3[5-9]*/android.jar | sort -V | head -1)
 echo "Инструменты: $BT; $JAR; версия $VER"
-W=out/work; rm -rf out; mkdir -p $W/{res/mipmap-anydpi-v26,res/mipmap-xxxhdpi,res/drawable-nodpi,res/values,www,cls,assets}
+W=out/work; rm -rf out; mkdir -p $W/{res/mipmap-anydpi-v26,res/mipmap-xxxhdpi,res/drawable-nodpi,res/values,res/values-night,www,cls,assets}
 
 # значок
 cp ../icon-192.png $W/res/mipmap-xxxhdpi/ic.png
@@ -17,8 +17,10 @@ cp ../icon-mask-512.png $W/res/drawable-nodpi/fg.png
 cat > $W/res/values/v.xml <<'X'
 <?xml version="1.0" encoding="utf-8"?>
 <resources><color name="bg">#2f6fe4</color>
-<style name="App" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowBackground">@color/bg</item></style></resources>
+<style name="App" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar"><item name="android:windowBackground">@color/bg</item></style></resources>
 X
+# тёмная тема телефона — тёмная программа
+sed -e 's/DeviceDefault.Light.NoActionBar/DeviceDefault.NoActionBar/' -e 's/<color.*color>//' $W/res/values/v.xml > $W/res/values-night/v.xml
 cat > $W/res/mipmap-anydpi-v26/ic.xml <<'X'
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/bg"/>
