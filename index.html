@@ -156,13 +156,28 @@ select{min-height:48px;border-radius:12px;border:0;background:var(--card);color:
 .talk .robo{width:58px}.say{font-size:17px;padding:10px 14px;min-height:80px}
 .cf,.cr{font-size:10px}.cf{right:2px;bottom:1px}.cr{left:2px;top:2px}
 .hero{padding-bottom:26px}.hi{gap:12px}.hi .robo{width:92px}.hero p{font-size:17px;margin-bottom:8px}.hb{display:none}.cta .btn{flex:1 1 100%}
-.wrap{padding:16px 12px 40px}h2{font-size:25px}.grid,.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.map a{grid-column:1/-1}.map button,.map a{padding:8px;gap:8px}.map .ic{width:40px;height:40px}.map b{font-size:15px}.map small{font-size:13px}.card b{font-size:16px}.card .tag{gap:4px;font-size:13px}.vt{display:none}}
+.wrap{padding:16px 12px 40px}h2{font-size:25px}.grid,.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.map a:last-child:not(.net){grid-column:1/-1}.pl .ic{width:34px;height:34px}.clk{font-size:21px}.duel{gap:6px}.map button,.map a{padding:8px;gap:8px}.map .ic{width:40px;height:40px}.map b{font-size:15px}.map small{font-size:13px}.card b{font-size:16px}.card .tag{gap:4px;font-size:13px}.vt{display:none}}
 @media(max-width:560px) and (min-height:620px){.stage>.board{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:4}}
 /* телефон лёжа: доска во всю высоту слева, всё остальное справа */
 @media(orientation:landscape) and (max-height:500px){
 .top{padding-top:4px;padding-bottom:4px}.top button{min-height:38px}
 .stage{grid-template-columns:calc(100vh - 62px) minmax(0,1fr);padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));gap:14px;align-items:start}
 .stage>.board{width:100%;position:sticky;top:54px}.talk .robo{width:58px}.say{font-size:17px;min-height:70px}.panel{gap:10px}.cf,.cr{font-size:10px}}
+.note{background:var(--card2);border-radius:14px;padding:12px 16px;margin:0 0 14px}.note p{margin:0 0 10px}
+.who{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.who .f{flex:1 1 200px;max-width:320px}
+input{min-height:48px;border-radius:12px;border:0;background:var(--card);color:var(--ink);padding:0 14px;font:inherit}.train2 input{background:var(--card2);flex:1 1 140px}.train2 select{background:var(--card2)}
+input:focus-visible,.avs button:focus-visible,.room:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.avs{display:flex;flex-wrap:wrap;gap:6px}.avs .ic,.room .ic,.pl .ic{position:relative;flex:none;width:44px;height:44px;border:0;border-radius:11px;background:#b5835a;padding:0;cursor:pointer}.avs .o,.room .o,.pl .o{background:#f0dcb4}.avs .on{box-shadow:0 0 0 3px var(--or)}
+.avs svg,.room svg,.pl svg{position:absolute;inset:4%;width:92%;height:92%}
+.sel3{margin:10px 0 16px;width:100%;flex:1}.train2>div>.btn{align-self:stretch}
+.rooms{display:flex;flex-direction:column;gap:8px;width:100%;flex:1}.room{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border:0;border-radius:14px;background:var(--card2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.room[disabled]{opacity:.55}.room b{display:block;font-size:18px}.room small{color:var(--mut);font-size:15px}
+details{width:100%;margin-top:12px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue);font-weight:500}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}.pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;background:var(--card);border-radius:14px;padding:8px}.pl.on{box-shadow:inset 0 0 0 3px var(--or)}.pl b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}.pl small{color:var(--mut);font-size:14px}
+.clk{grid-column:1/-1;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;line-height:1.1}.clk:empty{display:none}.clk.low{color:#d33}.sc{font-size:24px;font-weight:700}
+.phr{margin-top:6px;font-weight:500}.phb .btn{min-height:44px;font-size:16px}
+.map .net{background:var(--band);color:#fff}.map .net small{color:#fff}
+@media(min-width:561px){.map .net{grid-column:1/-1}}
+@media(max-width:819px){#aD{order:-3}#k5{order:-2}#aBt{order:-1}}
 .move{background:var(--card);border-radius:16px;padding:16px;margin-top:10px}.move p{margin:0 0 12px}
 .move textarea{display:block;width:100%;min-height:84px;margin:10px 0;padding:10px;border:0;border-radius:12px;background:var(--card2);color:var(--ink);font:15px/1.4 ui-monospace,monospace;resize:vertical}
 [hidden]{display:none!important}
@@ -194,7 +209,7 @@ select{min-height:48px;border-radius:12px;border:0;background:var(--card);color:
         <div class="bar"><i id="progB" style="width:0"></i></div>
         <div class="cta">
           <a class="btn wh" href="#l-it">Начать с Итальянской партии</a>
-          <a class="btn wh" href="#e-rr">Учить эндшпиль</a><a class="btn or" href="#play">Сыграть с Битом</a>
+          <a class="btn wh" href="#e-rr">Учить эндшпиль</a><a class="btn or" href="#play">Сыграть с Битом</a><a class="btn or" id="hNet" href="#net" hidden>Играть с другом</a>
           <button class="btn alt" id="inst" hidden>Установить на телефон</button>
         </div>
       </div>
@@ -350,6 +365,41 @@ select{min-height:48px;border-radius:12px;border:0;background:var(--card);color:
           <select id="oO"><option value="">Свободная игра</option></select></label>
       </div>
       <button class="btn" id="gN">Новая партия</button>
+    </div>
+  </div>
+</section>
+
+<section id="arena" hidden>
+  <div class="wrap" id="aLob">
+    <h2>Арена друзей</h2>
+    <p class="lead">Играйте друг с другом без интернета. Подключите оба телефона к одному Wi-Fi или к точке доступа одного из них.</p>
+    <p class="note" id="aNote" role="status" hidden></p>
+    <div class="note" id="aRes" hidden><p id="aResT"></p><div class="row"><button class="btn or" id="aRe">Продолжить матч</button><button class="btn alt" id="aRx">Удалить</button></div></div>
+    <div class="train2" id="aWait" hidden><div><b>Жду соперника…</b><p>На другом телефоне откройте «Арену друзей» и выберите твоё имя в списке. Если имени нет, введите там адрес: <strong id="aIp"></strong></p><button class="btn alt" id="aSt">Отменить</button></div></div>
+    <div id="aSet">
+      <div class="who"><label class="f">Моё имя<input id="aN" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Например, Али"></label><div class="avs" id="aAv"></div></div>
+      <div class="train2">
+        <div><b>Создать игру</b>
+          <div class="row sel3">
+            <label class="f">Я играю<select id="aC"><option value="r">по жребию</option><option value="w">белыми</option><option value="b">чёрными</option></select></label>
+            <label class="f">Часы<select id="aM"><option value="0">без часов</option><option value="5">5 минут</option><option value="10">10 минут</option><option value="15">15 минут</option></select></label>
+            <label class="f">Играем<select id="aO"><option value="1">одну партию</option><option value="2">до 2 побед</option><option value="3">до 3 побед</option></select></label>
+          </div><button class="btn" id="aGo">Создать игру</button></div>
+        <div><b>Войти в игру друга</b><p id="aNo">Сейчас телефон не подключён к Wi-Fi.</p><div class="rooms" id="aL"></div>
+          <details><summary>Не видно игру?</summary><p>Проверьте, что оба телефона в одной сети. В гостевом или школьном Wi-Fi телефоны часто не видят друг друга: тогда включите точку доступа на одном телефоне и подключите к ней второй. Ещё можно ввести адрес с телефона друга.</p><div class="row"><input id="aX" inputmode="decimal" autocomplete="off" aria-label="Адрес телефона друга" placeholder="192.168.1.5"><button class="btn alt" id="aIn">Войти</button></div></details></div>
+      </div>
+      <p class="cap2" id="aVer"></p>
+    </div>
+  </div>
+  <div class="stage" id="aGame" hidden>
+    <div class="board" id="b5"></div>
+    <div class="panel">
+      <div class="duel" id="aD"></div>
+      <div class="talk" id="k5" data-mood="happy"><span class="robo"></span><div class="say" id="s5" aria-live="polite"></div></div>
+      <div class="row" id="aBt"><button class="btn or" id="aNx" hidden>Следующая партия</button><button class="btn alt" id="aDr">Предложить ничью</button><button class="btn alt" id="aDn" hidden>Играем дальше</button><button class="btn alt" id="aRs">Сдаться</button></div>
+      <div class="row phb" id="aPh"></div>
+      <div class="ml" id="ml5"></div>
+      <div class="row"><button class="btn alt" id="aEx">Выйти из матча</button></div>
     </div>
   </div>
 </section>
@@ -1825,7 +1875,7 @@ function renderMap(){const lk=f=>LES.filter(f).flatMap(keysOf);
   const M=[['hR','Школа правил','P',RUL.keys],['hW','Белая крепость','R',lk(l=>l.kind==='op'&&l.side==='w')],['hB','Чёрная крепость','r',lk(l=>l.kind==='op'&&l.side==='b')],['hT','Лес ловушек','n',lk(l=>l.kind==='trap')],
     ['hP','Штурм короля','k',PUZ.map(z=>z.id)],['hG','Театр партий','Q',lk(l=>l.kind==='game')],['hE','Долина эндшпиля','p',EG.flatMap(l=>l.keys)],['hC','Зал чемпионов','K',null],['','Арена Бита','b',null]];
   $('map').innerHTML=M.map(([go,n,p,ks])=>{const s=ks?`★ ${sum(ks)} из ${ks.length*3}`:go?`Открыто ${CH.filter((_,i)=>totals()[0]>=chNeed(i)).length} из ${CH.length}`:'Сыграй партию',h=`<span class="ic ${p<'a'?'':'o'}">${piece(p)}</span><span><b>${n}</b><small>${s}</small></span>`;
-    return go?`<button data-go="${go}">${h}</button>`:`<a href="#play">${h}</a>`}).join('')}
+    return go?`<button data-go="${go}">${h}</button>`:`<a href="#play">${h}</a>`}).join('')+(NV?`<a class="net" href="#net"><span class="ic">${piece('B')}</span><span><b>Арена друзей</b><small>Матч по Wi-Fi без интернета</small></span></a>`:'')}
 $('map').onclick=e=>{const b=e.target.closest('[data-go]');if(b)$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 function renderCh(){const g=totals()[0];$('gC').innerHTML=CH.map(([n,y,c,x,h,ht],i)=>g>=chNeed(i)?`<div class="ch"><b>${n}</b><small>${y} · ${c}</small><p>${x}</p>${h?`<a class="btn alt" href="#${h}">${ht}</a>`:''}</div>`
   :`<div class="ch no"><b>Карточка ${i+1}</b><small>${y}</small><p>Кто это? Собери ${chNeed(i)} ${plural(chNeed(i),'звезду','звезды','звёзд')}, осталось ${chNeed(i)-g}.</p></div>`).join('')}
@@ -2113,28 +2163,170 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instE=e;$('
 window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
 $('inst').onclick=()=>{if(instE){instE.prompt();instE=null;$('inst').hidden=true}};
 
+/* ---- Арена друзей: матч по Wi-Fi без интернета, только в приложении APK ----
+   NV — мост к Android (поиск игр и связь). Главный — создатель комнаты: он проверяет ходы, ведёт часы
+   и после каждого события шлёт сопернику всё состояние матча. Индексы: 0 — создатель, 1 — гость. */
+const NV=window.BitNative||null,NVER=1,NKEY='bit-chess-net';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const nick=s=>String(s??'').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g,'').trim().slice(0,14)||'Игрок';
+const AVA='KQRBNPkqrbnp',ava=a=>typeof a==='string'&&a.length===1&&AVA.includes(a)?a:'N';
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+let ME={n:'',a:'N'};try{const m=JSON.parse(localStorage.getItem('bit-chess-me')||'null');if(m)ME={n:m.n?nick(m.n):'',a:ava(m.a)}}catch(e){}
+const saveMe=()=>{try{localStorage.setItem('bit-chess-me',JSON.stringify(ME))}catch(e){}};
+const PHR=['Удачи!','Хороший ход!','Ого!','Дай подумать…','Спасибо за игру!','Ещё партию?'];
+const AR0=()=>({view:'lobby',role:'',st:null,peer:-1,ip:'',rid:'',tok:'',rooms:new Map(),lost:false,gone:false,run:false,t0:0,rx:0,ping:0,tryT:0,conn:false,note:'',ph:'',phT:0,opt:null,c:null});
+let AR=AR0();const bA=Board($('b5'),m=>aSend({k:'mv',i:AR.st.sans.length,s:san(aPos(),m)}));
+const mine=()=>AR.role==='h'?0:1,colOf=w=>w===0?AR.st.hc:opp(AR.st.hc);
+/* позиции партии: досчитываем только новые ходы */
+function aLine(){const s=AR.st;let c=AR.c;if(!c||c.no!==s.no||c.id!==s.id||c.sans.some((x,i)=>x!==s.sans[i]))c=AR.c={id:s.id,no:s.no,sans:[],pos:[parse(START)],mv:[]};
+  while(c.sans.length<s.sans.length){const P=c.pos[c.pos.length-1],m=fromSan(P,s.sans[c.sans.length]);if(!m){s.sans.length=c.sans.length;break}s.sans[c.sans.length]=san(P,m);c.sans.push(s.sans[c.sans.length]);c.mv.push(m);c.pos.push(make(P,m))}return c}
+const aPos=()=>{const c=aLine();return c.pos[c.pos.length-1]};
+const ticking=()=>{const s=AR.st;return!!s&&s.tm>0&&s.sans.length>=2&&!s.over&&AR.run&&!AR.lost};
+function aClk(){const s=AR.st,c=s.clk.slice();if(ticking())c[s.sans.length%2]-=Date.now()-AR.t0;return c.map(x=>Math.max(0,x))}
+const aFreeze=()=>{AR.st.clk=aClk();AR.t0=Date.now()};
+const tmTxt=t=>t?`${t} мин на партию`:'без часов',toTxt=n=>n===1?'одна партия':`до ${n} побед`;
+const mmss=x=>{const s=Math.ceil(x/1000);return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+
+/* ---- правила матча: выполняются только у создателя ---- */
+function hEnd(o){const s=AR.st;aFreeze();s.over=o;s.draw=-1;s.ready=[0,0];if(o.w!=='d')s.score[o.w===s.hc?0:1]++;s.done=s.to===1||Math.max(...s.score)>=s.to}
+function hCheck(){const c=aLine(),P=aPos(),key=Q=>Q.b.map(p=>p||'.').join('')+Q.t+Q.c;
+  if(!legal(P).length)return hEnd(inCheck(P)?{w:opp(P.t),why:'mate'}:{w:'d',why:'stale'});
+  const x=P.b.filter(p=>p&&p!=='K'&&p!=='k');if(!x.length||x.length===1&&/[nb]/i.test(x[0]))return hEnd({w:'d',why:'few'});
+  const k=key(P);if(c.pos.filter(Q=>key(Q)===k).length>=3)return hEnd({w:'d',why:'rep'});
+  let q=0;for(let i=c.mv.length-1;i>=0;i--){const A=c.pos[i];if(A.b[c.mv[i].t]||A.b[c.mv[i].f].toLowerCase()==='p')break;q++}if(q>=100)hEnd({w:'d',why:'fifty'})}
+function hFlag(){const s=AR.st;if(!ticking())return false;const t=s.sans.length%2;if(aClk()[t]>0)return false;
+  const win=t?'w':'b',P=aPos(),can=P.b.some(p=>p&&colr(p)===win&&p.toLowerCase()!=='k');hEnd(can?{w:win,why:'time'}:{w:'d',why:'few'});return true}
+function hAct(w,m){const s=AR.st;if(!s)return;
+  if(m.k==='mv'&&!s.over&&!hFlag()){const P=aPos();if(P.t===colOf(w)&&m.i===s.sans.length&&typeof m.s==='string'&&m.s.length<10){const v=fromSan(P,m.s);if(v){aFreeze();s.sans.push(san(P,v));if(s.draw===1-w)s.draw=-1;hCheck()}}}
+  else if(m.k==='res'&&!s.over)hEnd({w:opp(colOf(w)),why:'res'});
+  else if(m.k==='draw'&&!s.over){if(s.draw===1-w)hEnd({w:'d',why:'agree'});else s.draw=w}
+  else if(m.k==='nodraw'&&s.draw===1-w)s.draw=-1;
+  else if(m.k==='next'&&s.over){s.ready[w]=1;if(s.ready[0]&&s.ready[1]){if(s.done){s.score=[0,0];s.no=0}hNew(opp(s.hc),s.no+1)}}
+  aSync()}
+function hNew(hc,no){Object.assign(AR.st,{hc,no,sans:[],clk:[AR.st.tm*6e4,AR.st.tm*6e4],over:null,done:false,draw:-1,ready:[0,0]});if(no===1)AR.st.id=rid();AR.t0=Date.now()}
+function aSync(){aSave();if(AR.role==='h'&&AR.peer>=0)aRaw({k:'sync',st:{...AR.st,clk:aClk()}});aDraw()}
+function aSave(){try{if(!AR.st||AR.gone||AR.st.over&&AR.st.done)localStorage.removeItem(NKEY);else localStorage.setItem(NKEY,JSON.stringify({role:AR.role,st:{...AR.st,clk:aClk()},tok:AR.tok,ip:AR.ip,rid:AR.rid,t:Date.now()}))}catch(e){}}
+function aSaved(){try{const v=JSON.parse(localStorage.getItem(NKEY)||'null');if(v&&(v.role==='h'||v.role==='g')&&Date.now()-v.t<864e5&&(v.st=goodSt(v.st)))return v}catch(e){}return null}
+
+/* ---- связь ---- */
+const aRaw=m=>{if(NV&&AR.peer>=0)NV.send(AR.peer,JSON.stringify(m))};
+function aSend(m){if(AR.lost||AR.gone){aDraw();return}if(AR.role==='h')hAct(0,m);else{if(m.k==='mv')bA.lock=true;aRaw(m)}}
+/* состояние с чужого телефона проверяем полностью: формат, числа, ходы */
+function goodSt(s){const I=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,two=(a,f)=>Array.isArray(a)&&a.length===2&&a.every(f);
+  if(!s||typeof s!=='object'||typeof s.id!=='string'||!/^[0-9a-f]{16}$/.test(s.id)||!'wb'.includes(s.hc)||s.hc.length!==1||!I(s.tm,0,60)||!I(s.to,1,9)||!I(s.no,1,999)||!two(s.names,x=>typeof x==='string')||!two(s.av,x=>typeof x==='string')
+    ||!two(s.clk,x=>typeof x==='number'&&x>=0&&x<=36e5)||!two(s.score,x=>I(x,0,99))||!two(s.ready,x=>I(x,0,1))||!I(s.draw,-1,1)||!Array.isArray(s.sans)||s.sans.length>800||!s.sans.every(x=>typeof x==='string'&&x.length<10))return null;
+  let over=null;if(s.over){if(!['w','b','d'].includes(s.over.w)||!Object.hasOwn(WHY,s.over.why))return null;over={w:s.over.w,why:s.over.why}}
+  return{id:s.id,hc:s.hc,tm:s.tm,to:s.to,no:s.no,names:s.names.map(nick),av:s.av.map(ava),clk:s.clk.slice(),score:s.score.slice(),ready:s.ready.slice(),draw:s.draw,sans:s.sans.slice(),over,done:!!s.done}}
+function aBeacon(){NV.beacon(JSON.stringify({v:NVER,id:AR.rid,n:ME.n,a:ME.a,tm:AR.opt.tm,to:AR.opt.to,col:AR.opt.col,busy:AR.st?1:0}))}
+function aHost(sv){AR=Object.assign(AR0(),{role:'h',view:'wait'});
+  if(sv)Object.assign(AR,{st:sv.st,tok:sv.tok,rid:sv.rid,lost:true,view:'game',opt:{tm:sv.st.tm,to:sv.st.to,col:'r'}});
+  else Object.assign(AR,{rid:rid(),opt:{col:$('aC').value,tm:+$('aM').value,to:+$('aO').value}});
+  NV.find(false);if(!NV.host()){AR=AR0();AR.note='Не получилось создать игру. Закрой приложение, открой снова и попробуй ещё раз.';NV.find(true)}else aBeacon();aDraw()}
+function aJoin(ip,id){AR.ip=ip;AR.rid=id||'';AR.role='g';AR.tok=AR.tok||rid();AR.conn=true;AR.note='';AR.tryT=Date.now();NV.connect(ip);aDraw()}
+function aResume(){const v=aSaved();if(!v)return aDraw();if(v.role==='h')return aHost(v);AR=Object.assign(AR0(),{role:'g',st:v.st,tok:v.tok,ip:v.ip,rid:v.rid,lost:true,view:'game'});NV.find(true);aDraw()}
+function aQuit(){if(AR.st&&!AR.gone)aRaw({k:'bye'});try{localStorage.removeItem(NKEY)}catch(e){}
+  const n=NV;AR=AR0();n.awake(false);setTimeout(()=>{if(AR.view==='lobby'){n.stop();if(!$('arena').hidden)n.find(true)}},300);aDraw()}
+function aLost(){if(AR.st&&!AR.lost){aFreeze();AR.lost=true}AR.peer=-1;AR.run=false;AR.tryT=Date.now();if(AR.role==='g'&&!AR.gone)NV.find(true);aSave();aDraw()}
+function aLive(){AR.lost=false;AR.run=true;AR.t0=Date.now();AR.rx=Date.now()}
+function hMsg(id,m){
+  if(m.k==='hi'){const say2=o=>{NV.send(id,JSON.stringify(o));setTimeout(()=>NV.kick(id),400)};if(m.v!==NVER)return say2({k:'ver'});if(typeof m.tok!=='string'||!/^[0-9a-f]{16}$/.test(m.tok))return NV.kick(id);
+    if(AR.st&&(m.tok!==AR.tok||AR.gone))return say2({k:'full'});
+    const old=AR.peer;AR.peer=id;if(old>=0&&old!==id)NV.kick(old);
+    if(!AR.st){const o=AR.opt;AR.tok=m.tok;AR.st={tm:o.tm,to:o.to,names:[nick(ME.n),nick(m.n)],av:[ME.a,ava(m.a)],score:[0,0]};hNew(o.col==='r'?(Math.random()<.5?'w':'b'):o.col,1);AR.view='game';NV.awake(true)}
+    else{if(!AR.lost)aFreeze();AR.st.names[1]=nick(m.n);AR.st.av[1]=ava(m.a)}
+    aLive();aBeacon();return aSync()}
+  if(id!==AR.peer)return NV.kick(id);AR.rx=Date.now();
+  if(m.k==='bye'){if(!AR.st.over){hEnd({w:AR.st.hc,why:'res'})}AR.gone=true;AR.run=false;return aSync()}
+  if(m.k==='ph')return aPhrase(m.i);if(m.k!=='ping')hAct(1,m)}
+function gMsg(id,m){if(id!==AR.peer)return;AR.rx=Date.now();
+  if(m.k==='sync'){const s=goodSt(m.st);if(!s)return;const first=!AR.st;AR.st=s;AR.view='game';AR.conn=false;aLive();if(first){NV.find(false);NV.awake(true)}aSave();aDraw()}
+  else if(m.k==='full'||m.k==='ver'){const t=m.k==='full'?'Эта игра уже занята. Выбери другую или создай свою.':'У вас разные версии приложения. Обновите «Бита» на обоих телефонах.';NV.kick(id);try{localStorage.removeItem(NKEY)}catch(e){}AR=AR0();AR.note=t;NV.find(true);aDraw()}
+  else if(m.k==='bye'&&AR.st){aFreeze();AR.gone=true;AR.run=false;aSave();aDraw()}
+  else if(m.k==='ph')aPhrase(m.i)}
+/* события от Android: room — нашлась игра, open/close — соединение, msg — сообщение, fail — не дозвонились */
+window.bitNet=(type,id,d)=>{if(!NV)return;
+  if(type==='room'){let r;try{r=JSON.parse(d)}catch(e){return}if(!r||typeof r.id!=='string'||!/^[0-9a-f]{16}$/.test(r.id)||AR.role==='h')return;const ip=String(r.ip);
+    if(AR.rooms.size>30&&!AR.rooms.has(r.id))return;AR.rooms.set(r.id,{id:r.id,ip,v:r.v,n:nick(r.n),a:ava(r.a),tm:r.tm|0,to:(r.to|0)||1,col:r.col,busy:!!r.busy,t:Date.now()});if(AR.st&&r.id===AR.rid)AR.ip=ip;if(AR.view==='lobby')aRooms();return}
+  if(type==='open'){if(AR.role!=='g')return;if(AR.peer>=0||!AR.conn&&!AR.lost)return NV.kick(id);AR.peer=id;AR.rx=Date.now();aRaw({k:'hi',v:NVER,n:ME.n,a:ME.a,tok:AR.tok});return}
+  if(type==='fail'){if(AR.role==='g'&&!AR.st){AR.conn=false;AR.role='';AR.note='Не получилось подключиться. Проверь, что оба телефона в одной сети, и попробуй ещё раз.';aDraw()}return}
+  if(type==='close'){if(id!==AR.peer)return;if(AR.gone){AR.peer=-1;return}if(!AR.st){AR.peer=-1;AR.conn=false;AR.role='';AR.note='Соединение прервалось. Попробуй ещё раз.';return aDraw()}return aLost()}
+  if(type==='msg'){let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!=='object')return;if(AR.role==='h')hMsg(id,m);else if(AR.role==='g')gMsg(id,m)}};
+if(NV)setInterval(()=>{const now=Date.now();
+  if(AR.view==='lobby'&&!$('arena').hidden){let ch=false;for(const[k,r]of AR.rooms)if(now-r.t>6000){AR.rooms.delete(k);ch=true}if(ch)aRooms();return}
+  if(!AR.st)return;
+  if(AR.peer>=0&&now-AR.ping>2500){AR.ping=now;aRaw({k:'ping'})}
+  if(AR.peer>=0&&!AR.gone&&now-AR.rx>9000){const p=AR.peer;NV.kick(p);aLost()}
+  if(AR.lost&&!AR.gone&&AR.role==='g'&&AR.peer<0&&now-AR.tryT>3000){AR.tryT=now;NV.connect(AR.ip)}
+  if(AR.role==='h'&&hFlag())aSync();aTick()},250);
+
+/* ---- экран ---- */
+const WHY={mate:'Мат',time:'Закончилось время',res:'Соперник сдаётся',stale:'Пат: ходить некуда, а шаха нет',few:'Фигур не хватает для мата',rep:'Позиция повторилась три раза',fifty:'50 ходов без взятий и ходов пешками',agree:'Вы договорились о ничьей'};
+function aPhrase(i){if(!Number.isInteger(i)||!PHR[i]||Date.now()-AR.phT<800)return;AR.ph=PHR[i];AR.phT=Date.now();aDraw()}
+function aRooms(){const L=[...AR.rooms.values()].sort((a,b)=>a.busy-b.busy||(a.n<b.n?-1:1)),sv=aSaved();
+  $('aL').innerHTML=L.map(r=>`<button class="room" data-id="${r.id}" ${r.busy&&!(sv&&sv.rid===r.id)||AR.conn?'disabled':''}><span class="ic ${r.a<'a'?'':'o'}">${piece(r.a)}</span><span><b>${esc(r.n)}</b><small>${r.busy?'уже играет':`${tmTxt(r.tm)}, ${toTxt(r.to)}${r.col==='w'?', ты за чёрных':r.col==='b'?', ты за белых':''}`}</small></span></button>`).join('')
+    ||`<p class="lead">Ищу игры рядом… Попроси друга нажать «Создать игру».</p>`}
+function aTick(){if(!AR.st||$('arena').hidden)return;const c=aClk(),s=AR.st;for(const w of[0,1]){const e=$('aK'+w);if(!e)continue;const t=c[colOf(w)==='w'?0:1],x=s.tm?mmss(t):'';if(e.textContent!==x)e.textContent=x;e.classList.toggle('low',!!s.tm&&t<30000&&!s.over)}
+  if(AR.ph&&Date.now()-AR.phT>6000){AR.ph='';aDraw()}}
+function aDraw(){if($('arena').hidden)return;const G1=AR.view==='game'&&!!AR.st;$('aLob').hidden=G1;$('aGame').hidden=!G1;
+  if(!G1){const w=AR.view==='wait';$('aWait').hidden=!w;$('aSet').hidden=w;$('aNote').textContent=AR.conn?'Подключаюсь…':AR.note;$('aNote').hidden=!$('aNote').textContent;
+    const ips=NV.ips();$('aIp').textContent=ips||'адреса нет: включи Wi-Fi или точку доступа';$('aNo').hidden=!!ips;
+    $('aAv').innerHTML=[...AVA].map(p=>`<button data-a="${p}" class="ic ${p<'a'?'':'o'} ${p===ME.a?'on':''}" aria-label="Фигура ${AVA.indexOf(p)+1}" aria-pressed="${p===ME.a}">${piece(p)}</button>`).join('');
+    const sv=w?null:aSaved();$('aRes').hidden=!sv;if(sv)$('aResT').textContent=`Матч не закончен: соперник ${sv.st.names[sv.role==='h'?1:0]}, счёт ${sv.st.score.join(':')}.`;aRooms();return}
+  const s=AR.st,c=aLine(),P=aPos(),me=mine(),my=colOf(me),n=s.sans.length,foe=esc(s.names[1-me]),live=!s.over&&!AR.lost&&!AR.gone;
+  Object.assign(bA,{P,flip:my==='b',last:n?c.mv[n-1]:null,lock:!live||P.t!==my});if(bA.lock||bA.n!==n)bA.sel=-1;bA.n=n;bA.draw();
+  const pl=w=>`<div class="pl ${!s.over&&P.t===colOf(w)?'on':''}"><span class="ic ${s.av[w]<'a'?'':'o'}">${piece(s.av[w])}</span><span><b>${esc(s.names[w])}</b><small>${colOf(w)==='w'?'белые':'чёрные'}</small></span><span class="clk" id="aK${w}"></span></div>`;
+  $('aD').innerHTML=pl(me)+`<div class="sc">${s.score[me]}:${s.score[1-me]}</div>`+pl(1-me);
+  let t,mood='happy';
+  if(AR.gone){t=`<small>Соперника больше нет в игре</small>${s.over&&s.over.w===my?'Победа за тобой! ':''}Нажми «Выйти», чтобы найти новую игру.`;mood='think'}
+  else if(AR.lost){t='<small>Связь пропала</small>Жду соперника. Часы стоят, партия сохранена. Проверьте, что оба телефона в одной сети и «Бит» открыт.';mood='sad'}
+  else if(s.over){const o=s.over,win=o.w===my;t=`<small>${o.w==='d'?'Ничья':win?'Победа!':'В этот раз выиграл соперник'}</small>${o.why==='res'&&!win?'Партия сдана':WHY[o.why]}. ${s.done&&s.to>1?`Матч закончен со счётом ${s.score[me]}:${s.score[1-me]}. `:''}${s.ready[me]?`Жду, когда ${foe} тоже нажмёт кнопку.`:s.ready[1-me]?`${foe} уже хочет играть дальше!`:'Сыграем ещё? Цвета поменяются.'}`;mood=win?'happy':o.w==='d'?'think':'sad'}
+  else if(s.draw===1-me){t=`<small>${foe} предлагает ничью</small>Согласиться? Или просто сделай ход, и игра продолжится.`;mood='wow'}
+  else if(P.t===my){t=`<small>Твой ход</small>${inCheck(P)?'Шах! Защищай короля.':n?`Соперник сыграл ${ru(s.sans[n-1])}.`:'Ты начинаешь. Удачи!'}`;mood=inCheck(P)?'wow':'happy'}
+  else t=`<small>Ходит ${foe}</small>${s.draw===me?'Ничья предложена, ждём ответа. ':''}${n?'Подумай, что ответит соперник.':'Белые начинают.'}`,mood='think';
+  if(AR.ph)t+=`<div class="phr">${foe}: «${AR.ph}»</div>`;say(5,t,mood);
+  $('aNx').hidden=!s.over||AR.gone||AR.lost;$('aNx').disabled=!!s.ready[me];$('aNx').textContent=s.done?'Реванш':'Следующая партия';
+  $('aDr').hidden=$('aRs').hidden=!live;$('aDr').textContent=s.draw===1-me?'Согласен на ничью':'Предложить ничью';$('aDr').disabled=s.draw===me;$('aDn').hidden=!(live&&s.draw===1-me);
+  $('aPh').hidden=AR.lost||AR.gone;$('ml5').innerHTML=s.sans.map((x,j)=>`<span class="${j===n-1?'cur':''}">${plyLabel(j,x)}</span>`).join('')||'<span class="fut">Ходов пока нет</span>';aTick()}
+/* опасные кнопки срабатывают со второго нажатия */
+function twice(b,ask,f){const t=b.textContent;let z=0;b.onclick=()=>{if(z){clearTimeout(z);z=0;b.textContent=t;return f()}b.textContent=ask;z=setTimeout(()=>{z=0;b.textContent=t},3000)}}
+const meOk=()=>{ME.n=$('aN').value.trim()?nick($('aN').value):'';if(!ME.n){AR.note='Сначала напиши своё имя.';aDraw();$('aN').focus();return false}$('aN').value=ME.n;$('aN').blur();saveMe();return true};
+if(NV){$('hNet').hidden=false;$('aVer').textContent='Версия приложения '+NV.ver();
+  $('aPh').innerHTML=PHR.map((p,i)=>`<button class="btn alt" data-i="${i}">${p}</button>`).join('');
+  $('aN').value=ME.n;$('aN').onchange=()=>{if($('aN').value.trim()){ME.n=nick($('aN').value);saveMe()}};
+  $('aAv').onclick=e=>{const b=e.target.closest('[data-a]');if(b){ME.a=b.dataset.a;saveMe();aDraw()}};
+  $('aGo').onclick=()=>{if(meOk())aHost()};$('aSt').onclick=()=>aQuit();
+  $('aL').onclick=e=>{const b=e.target.closest('[data-id]'),r=b&&AR.rooms.get(b.dataset.id);if(!r||AR.conn)return;const sv=aSaved();if(sv&&sv.rid===r.id&&sv.role==='g')return aResume();if(meOk())aJoin(r.ip,r.id)};
+  $('aIn').onclick=()=>{const v=$('aX').value.trim().replace(/,/g,'.');if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v)){AR.note='Адрес выглядит так: 192.168.1.5';return aDraw()}if(!AR.conn&&meOk())aJoin(v)};
+  $('aRe').onclick=()=>aResume();$('aRx').onclick=()=>{try{localStorage.removeItem(NKEY)}catch(e){}aDraw()};
+  $('aNx').onclick=()=>aSend({k:'next'});$('aDr').onclick=()=>aSend({k:'draw'});$('aDn').onclick=()=>aSend({k:'nodraw'});
+  twice($('aRs'),'Точно сдаться?',()=>aSend({k:'res'}));twice($('aEx'),'Точно выйти?',()=>aQuit());
+  $('aPh').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||AR.lost)return;aRaw({k:'ph',i:+b.dataset.i});b.disabled=true;setTimeout(()=>{b.disabled=false},2000)}}
+/* кнопка «Назад» на телефоне: true — программа сама вернулась в меню */
+window.bitBack=()=>{if(!$('pop').hidden){$('pop').hidden=true;return true}if(!$('home').hidden)return false;location.hash='home';return true};
+
 /* ---- маршруты ---- */
 let homeY=0;$('home').addEventListener('click',()=>{homeY=window.scrollY},true);
 function route(){const h=location.hash.slice(1);gen++;$('pop').hidden=true;
-  for(const v of['home','lesson','puz','end','play'])$(v).hidden=true;let shown='home';
+  for(const v of['home','lesson','puz','end','play','arena'])$(v).hidden=true;let shown='home';
   if(h.startsWith('l-')&&LES.some(l=>l.id===h.slice(2))){shown='lesson';openLesson(h.slice(2))}
   else if(/^p-\d+$/.test(h)&&PUZ[+h.slice(2)]){shown='puz';openPuz(+h.slice(2))}
   else if(h.startsWith('e-')&&END.some(l=>l.id===h.slice(2))){shown='end';openEnd(h.slice(2))}
   else if(h==='play'){shown='play';if(!G)newGame(BOOT);else{syncG();if(!G.over&&G.P.t!==G.me)robotTurn()}}
+  else if(h==='net'&&NV)shown='arena';
   else if((h==='review'||h==='exam')&&startTrain(h==='review'?'rep':'exam'))shown='lesson';
   else renderHome();
-  $(shown).hidden=false;$('back').hidden=shown==='home';updTot();window.scrollTo(0,shown==='home'?homeY:0)}
+  $(shown).hidden=false;if(NV){if(AR.view==='lobby'&&!AR.st)NV.find(shown==='arena');if(shown==='arena')aDraw()}$('back').hidden=shown==='home';updTot();window.scrollTo(0,shown==='home'?homeY:0)}
 $('back').onclick=()=>{location.hash='home'};
 window.addEventListener('hashchange',route);try{history.scrollRestoration='manual'}catch(e){}
 let BOOT=null;
 const start=d=>{BOOT=d&&d.sans?d:null;if(BOOT){$('oC').value=BOOT.me||'w';$('oL').value=String(BOOT.lvl??1);$('oO').value=BOOT.book||''}route()};
 window.claude?.hot?.snapshot?.(()=>G?{sans:G.sans,me:G.me,lvl:G.lvl,book:G.book?G.book.id:''}:{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-window.__chess={exportP,importP,LES,PUZ,END,TH,CH,RUL,EG,mateOne,allKeys,totals,nega,evalP,probe,winMove,holdMove,trickMove,legalQ,canTake,fenE,parse,legal,make,san,isMate,forces,mateIn,best,START};
+window.__chess={AR:()=>AR,aSend,exportP,importP,LES,PUZ,END,TH,CH,RUL,EG,mateOne,allKeys,totals,nega,evalP,probe,winMove,holdMove,trickMove,legalQ,canTake,fenE,parse,legal,make,san,isMate,forces,mateIn,best,START};
 }
 </script>
 <script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('Офлайн-режим недоступен:',e)});
+if('serviceWorker' in navigator&&!window.BitNative)navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('Офлайн-режим недоступен:',e)});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
