@@ -1,0 +1,55 @@
+# Лежит в репозитории как .github/workflows/apk.yml
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+concurrency: apk
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка
+        run: |
+          cd android
+          bash build.sh ${{ github.run_number }} debug
+          python3 sign.py /tmp/test-key.json out/unsigned.apk /tmp/debug.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/3[5-9]* | grep -v rc | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs --min-sdk-version 24 /tmp/debug.apk
+          bash build.sh ${{ github.run_number }}
+          "$BT/aapt2" dump badging out/unsigned.apk | head -20
+          sha256sum out/unsigned.apk
+          cp out/unsigned.apk /tmp/bit.apk
+      - name: Проверка на эмуляторе
+        id: test
+        continue-on-error: true
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH" ANDROID_AVD_HOME=$HOME/.android/avd
+          IMG='system-images;android-35;google_apis;x86_64'
+          (yes || true) | sdkmanager --install emulator platform-tools "$IMG" > /dev/null
+          mkdir -p "$ANDROID_AVD_HOME"; echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6
+          nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 > /tmp/emu.log 2>&1 &
+          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          adb shell settings put global window_animation_scale 0
+          pip install --quiet websocket-client || pip install --quiet --break-system-packages websocket-client
+          adb install /tmp/debug.apk
+          cd android && mkdir -p out && python3 -u test.py 2>&1 | tee /tmp/test.txt
+          exit ${PIPESTATUS[0]}
+      - name: Результат в ветку build
+        if: always()
+        run: |
+          mkdir /tmp/b; cp /tmp/bit.apk /tmp/b/bit-unsigned.apk || true
+          cp android/out/*.png /tmp/b/ || true; cp /tmp/test.txt /tmp/b/ || true
+          adb logcat -d 2>/dev/null | grep -iE 'uz.bit|AndroidRuntime|chromium' | tail -200 > /tmp/b/log.txt || true
+          echo '${{ steps.test.outcome }} ${{ github.sha }} 1.${{ github.run_number }}' > /tmp/b/status.txt
+          cd /tmp/b; git init -q -b build; git add -A
+          git -c "user.name=github-actions[bot]" -c "user.email=41898282+github-actions[bot]@users.noreply.github.com" commit -qm 'Сборка 1.${{ github.run_number }}'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build
+          test '${{ steps.test.outcome }}' = success
