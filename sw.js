@@ -1,5 +1,5 @@
 /* Офлайн-режим. Версия меняется при каждой сборке — тогда телефон сам скачает обновление. */
-const CACHE='chess-bit-7dfaf6d6cf';
+const CACHE='chess-bit-92b80df0fa';
 const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask-512.png'];
 const FONT='https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -16,6 +16,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
   await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
+  /* другие адреса (например, APK) не подменяем программой */
+  if(e.request.mode==='navigate'&&!/(\/|\/index\.html)$/.test(new URL(e.request.url).pathname))return;
   e.respondWith((async()=>{const c=await caches.open(CACHE);
     const hit=e.request.mode==='navigate'?await c.match('./'):await c.match(e.request.url);
     return hit||fetch(e.request)})())});
